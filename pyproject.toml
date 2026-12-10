@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "multimodal-model-analysis"
+version = "1.0.0"
+description = "Refresh a Hugging Face model roster and generate its offline operator report"
+requires-python = ">=3.10"
+dependencies = [
+    "requests==2.34.2",
+    "openpyxl==3.1.5",
+    "torch==2.11.0",
+    "transformers==5.12.1",
+    "diffusers==0.38.0",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+model-analysis = "model_analysis.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["model_analysis*"]
+
+[tool.setuptools.package-data]
+model_analysis = ["data/scope_reviews.json", "templates/report.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

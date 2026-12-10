@@ -1,0 +1,948 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型清单与热点算子</title>
+<style>
+:root {
+  --ink: #20323d;
+  --muted: #667985;
+  --line: #dce4e9;
+  --bg: #f5f7f9;
+  --accent: #086b74;
+  --tint: #eaf4f4
+}
+
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--bg);
+  font: 14px/1.6 system-ui, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit
+}
+
+button,
+a,
+input,
+select {
+  touch-action: manipulation
+}
+
+button {
+  cursor: pointer
+}
+
+button:disabled {
+  cursor: default;
+  opacity: .45
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #8bcbd0;
+  outline-offset: 2px
+}
+
+[hidden] {
+  display: none !important
+}
+
+header {
+  background: #fff;
+  border-bottom: 1px solid var(--line)
+}
+
+.wrap {
+  max-width: 1400px;
+  margin: auto;
+  padding: 0 28px;
+  min-width: 0
+}
+
+header .wrap {
+  padding-top: 22px
+}
+
+h1 {
+  font-size: 25px;
+  margin: 0 0 3px;
+  letter-spacing: .02em
+}
+
+p {
+  margin: 5px 0
+}
+
+.muted {
+  font-size: 12px;
+  color: var(--muted);
+  overflow-wrap: anywhere
+}
+
+.tabs {
+  display: flex;
+  gap: 24px;
+  margin-top: 18px
+}
+
+.tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 10px 1px;
+  color: var(--muted);
+  font-weight: 600
+}
+
+.tabs button[aria-selected=true] {
+  border-color: var(--accent);
+  color: var(--accent)
+}
+
+main.wrap {
+  padding-top: 20px;
+  padding-bottom: 50px
+}
+
+section[role=tabpanel] {
+  min-width: 0
+}
+
+.panel {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 18px;
+  min-width: 0;
+  max-width: 100%
+}
+
+h2 {
+  font-size: 18px;
+  margin: 0 0 4px
+}
+
+h3 {
+  font-size: 14px;
+  margin: 0 0 10px
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap
+}
+
+.section-head>div {
+  min-width: 0
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 15px 0
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  flex: 0 1 210px;
+  min-width: 0;
+  max-width: 100%
+}
+
+.controls label.search {
+  flex: 1 1 300px
+}
+
+input,
+select {
+  background: white;
+  border: 1px solid #cbd8df;
+  border-radius: 6px;
+  padding: 8px 10px;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  text-overflow: ellipsis
+}
+
+button.action {
+  background: white;
+  border: 1px solid #cbd8df;
+  border-radius: 6px;
+  padding: 6px 11px
+}
+
+.mode-control {
+  margin: 0 0 18px;
+  max-width: 270px
+}
+
+.mode-control label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px
+}
+
+.scene-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0
+}
+
+.scene-buttons button {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+  color: var(--muted);
+  padding: 6px 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere
+}
+
+.scene-buttons button[aria-pressed=true] {
+  background: var(--tint);
+  border-color: #8fbec2;
+  color: var(--accent)
+}
+
+.tablewrap {
+  overflow: auto;
+  width: 100%;
+  min-width: 0
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  font-size: 12px
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e6ecef;
+  vertical-align: top;
+  overflow-wrap: anywhere
+}
+
+th {
+  background: #f0f4f6;
+  color: #536b77;
+  font-weight: 600
+}
+
+tbody tr:hover {
+  background: #f7fafb
+}
+
+.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap
+}
+
+.model-link {
+  color: var(--accent);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-weight: 500
+}
+
+.family {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+  color: var(--muted)
+}
+
+#top10-table {
+  min-width: 800px
+}
+
+#top10-table th:nth-child(1) {
+  width: 6%
+}
+
+#top10-table th:nth-child(2) {
+  width: 36%
+}
+
+#top10-table th:nth-child(3) {
+  width: 30%
+}
+
+#top10-table th:nth-child(4) {
+  width: 12%
+}
+
+#top10-table th:nth-child(5) {
+  width: 16%
+}
+
+#models-table {
+  min-width: 960px
+}
+
+#models-table th:nth-child(1) {
+  width: 8%
+}
+
+#models-table th:nth-child(2) {
+  width: 31%
+}
+
+#models-table th:nth-child(3) {
+  width: 11%
+}
+
+#models-table th:nth-child(4) {
+  width: 10%
+}
+
+#models-table th:nth-child(5) {
+  width: 13%
+}
+
+#models-table th:nth-child(6) {
+  width: 27%
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px
+}
+
+.pager>div {
+  display: flex;
+  gap: 8px
+}
+
+.empty {
+  color: var(--muted);
+  padding: 22px;
+  text-align: center
+}
+
+.badges {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin: 9px 0
+}
+
+.badge {
+  font-size: 11px;
+  background: #eef3f5;
+  color: #526d7a;
+  padding: 2px 7px;
+  border-radius: 4px
+}
+
+.metadata {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 5px 12px;
+  font-size: 12px;
+  margin: 14px 0
+}
+
+.metadata dt {
+  color: var(--muted)
+}
+
+.metadata dd {
+  margin: 0;
+  overflow-wrap: anywhere
+}
+
+.lineage-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 18px
+}
+
+.lineage-side {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 14px;
+  min-width: 0
+}
+
+.relations {
+  list-style: none;
+  margin: 0;
+  padding: 0
+}
+
+.relations li {
+  border-top: 1px solid #e9eef1;
+  padding: 10px 0;
+  overflow-wrap: anywhere
+}
+
+.relations li:first-child {
+  border-top: 0;
+  padding-top: 0
+}
+
+.relation-foot {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--muted)
+}
+
+a {
+  color: var(--accent);
+  overflow-wrap: anywhere
+}
+
+#detail-title {
+  overflow-wrap: anywhere
+}
+
+#model-detail {
+  border-top: 3px solid var(--accent)
+}
+
+#operators-table {
+  min-width: 0
+}
+
+#operators-table th {
+  white-space: normal
+}
+
+#operators-table th:first-child {
+  width: 40%
+}
+
+#operators-table th:nth-child(2) {
+  width: 28%
+}
+
+#operators-table th:nth-child(3) {
+  width: 32%
+}
+
+caption {
+  caption-side: bottom;
+  text-align: left;
+  padding: 12px 0 0;
+  color: var(--muted);
+  font-size: 12px
+}
+
+@media(max-width:760px) {
+  .wrap {
+    padding-left: 16px;
+    padding-right: 16px
+  }
+
+  header .wrap {
+    padding-top: 16px
+  }
+
+  h1 {
+    font-size: 22px
+  }
+
+  .panel {
+    padding: 15px
+  }
+
+  .tabs {
+    gap: 22px
+  }
+
+  .lineage-cols {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .metadata {
+    grid-template-columns: 96px minmax(0, 1fr)
+  }
+
+  .controls label {
+    flex: 1 1 150px
+  }
+
+  .controls label.search {
+    flex-basis: 100%
+  }
+
+  .mode-control {
+    max-width: 100%
+  }
+}
+
+.catalog-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 12px
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1 id="report-title">模型清单与热点算子</h1>
+<p class="muted" id="catalog-meta"></p>
+<nav class="tabs" role="tablist" aria-label="报告页签"><button id="tab-models" role="tab" aria-selected="true" aria-controls="models-panel" tabindex="0">模型与谱系</button><button id="tab-operators" role="tab" aria-selected="false" aria-controls="operators-panel" tabindex="-1">热点算子</button></nav>
+</div></header>
+<main class="wrap"><section id="models-panel" role="tabpanel" aria-labelledby="tab-models"><div class="mode-control">
+<label for="model-sort">模型排序与 Top10 口径</label><select id="model-sort"><option value="default">原榜单</option>
+<option value="likes">点赞</option>
+<option value="downloads">近30天下载</option></select>
+</div>
+<section class="panel" aria-labelledby="top10-title"><div class="section-head"><div>
+<h2 id="top10-title">五场景 Top10</h2>
+<p class="muted" id="top10-note"></p>
+</div></div>
+<div id="top-scenes" class="scene-buttons" role="group" aria-label="Top10 场景"></div>
+<div class="tablewrap"><table id="top10-table">
+<thead><tr>
+<th scope="col">序号</th>
+<th scope="col">模型</th>
+<th scope="col">架构家族</th>
+<th scope="col" class="numeric">点赞</th>
+<th scope="col" class="numeric">近30天下载</th>
+</tr></thead>
+<tbody id="top10-body"></tbody>
+</table></div></section>
+<section class="panel" aria-labelledby="models-title"><div class="section-head">
+<div>
+<h2 id="models-title">模型清单</h2>
+<p class="muted">点击模型查看父子关系与来源证据。</p>
+</div>
+<div class="catalog-actions">
+<span class="muted" id="model-total"></span><a href="model_list.xlsx" download>下载模型清单 Excel</a>
+</div>
+</div>
+<div class="controls">
+<label class="search" for="model-search">搜索<input id="model-search" type="search" placeholder="模型名称、发布者或架构"></label><label for="scene-filter">场景<select id="scene-filter"><option value="">全部场景</option></select></label>
+</div>
+<div class="tablewrap"><table id="models-table">
+<thead><tr>
+<th scope="col">原榜单</th>
+<th scope="col">模型</th>
+<th scope="col">场景</th>
+<th scope="col" class="numeric">点赞</th>
+<th scope="col" class="numeric">近30天下载</th>
+<th scope="col">架构家族</th>
+</tr></thead>
+<tbody id="models-body"></tbody>
+</table></div>
+<div class="pager">
+<span class="muted" id="model-page-info" aria-live="polite"></span><div>
+<button class="action" id="model-prev">上一页</button><button class="action" id="model-next">下一页</button>
+</div>
+</div></section>
+<section class="panel" id="model-detail" aria-labelledby="detail-title" hidden><div class="section-head">
+<div>
+<h2 id="detail-title" tabindex="-1"></h2>
+<div class="badges" id="detail-badges"></div>
+</div>
+<button class="action" id="close-detail">收起详情</button>
+</div>
+<dl class="metadata" id="detail-metadata"></dl>
+<p class="muted">仅显示有明确来源且无环、无冲突的父子关系。</p>
+<div class="lineage-cols">
+<section class="lineage-side"><h3 id="parents-title">上游父模型</h3>
+<ul class="relations" id="parents-list"></ul>
+<button class="action" id="parents-more" hidden>显示更多</button></section><section class="lineage-side"><h3 id="children-title">下游衍生模型</h3>
+<ul class="relations" id="children-list"></ul>
+<button class="action" id="children-more" hidden>显示更多</button></section>
+</div></section>
+</section><section id="operators-panel" role="tabpanel" aria-labelledby="tab-operators" hidden><section class="panel"><h2>热点算子</h2>
+<div class="tablewrap"><table id="operators-table">
+<caption>覆盖率以有确认算子次数的模型为分母。</caption>
+<thead><tr>
+<th scope="col">算子</th>
+<th scope="col" class="numeric">模型覆盖率</th>
+<th scope="col" class="numeric">源码展开次数</th>
+</tr></thead>
+<tbody id="operators-body"></tbody>
+</table></div></section></section></main>
+<script id="report-data" type="application/json">__DATA__</script><script>
+"use strict";
+const D = JSON.parse(document.getElementById('report-data').textContent),
+  $ = id => document.getElementById(id),
+  PAGE = 25;
+const models = new Map(D.models.map(model => [model.model_id, model])),
+  modeLabels = {
+    default: '原榜单',
+    likes: '点赞',
+    downloads: '近30天下载'
+  };
+const relationLabels = {
+  derived: '派生',
+  quantized: '量化',
+  adapter: '适配器',
+  finetune: '微调',
+  merge: '合并',
+  distillation: '蒸馏'
+};
+const variantLabels = {
+  base: '基础模型',
+  quantized: '量化',
+  finetune: '微调',
+  merge: '合并',
+  distillation: '蒸馏',
+  adapter_unknown: '适配器状态未确认',
+  adapter_unmerged: '未合并适配器',
+  adapter_merged: '已合并适配器',
+  unknown: '分支未确认'
+};
+let mode = 'default',
+  topScene = D.scenes[0] || '',
+  modelPage = 0,
+  selected = null,
+  limits = {
+    parents: 10,
+    children: 10
+  };
+const parents = new Map(),
+  children = new Map();
+for (let edge of D.lineage_edges) {
+  if (!parents.has(edge.child_id)) parents.set(edge.child_id, []);
+  parents.get(edge.child_id).push(edge);
+  if (!children.has(edge.parent_id)) children.set(edge.parent_id, []);
+  children.get(edge.parent_id).push(edge);
+}
+
+function el(tag, text, cls) {
+  let node = document.createElement(tag);
+  if (text !== undefined) node.textContent = String(text);
+  if (cls) node.className = cls;
+  return node;
+}
+
+function td(row, text, cls) {
+  let cell = el('td', text, cls);
+  row.append(cell);
+  return cell;
+}
+
+function fmt(value) {
+  return typeof value === 'number' && Number.isFinite(value) ? new Intl.NumberFormat('zh-CN').format(value) :
+    '未提供';
+}
+
+function dateLabel(value) {
+  if (!value) return '未提供';
+  let date = new Date(value);
+  return Number.isNaN(date.valueOf()) ? String(value) : new Intl.DateTimeFormat('zh-CN', {
+    timeZone: 'Asia/Shanghai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit'
+  }).format(date);
+}
+
+function safeLink(url, label) {
+  try {
+    let parsed = new URL(url);
+    if (!['http:', 'https:'].includes(parsed.protocol) || parsed.username || parsed.password) return null;
+    let link = el('a', label);
+    link.href = parsed.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    return link;
+  } catch {
+    return null;
+  }
+}
+
+function family(model) {
+  let label = model.architecture_family;
+  return !label || /^(unknown|unverified):/.test(label) ? '架构未确认' : String(label);
+}
+
+function familyCell(row, model) {
+  let label = el('span', family(model), 'family');
+  label.title = String(model.architecture_family || '架构未确认');
+  td(row).append(label);
+}
+
+function modelButton(id) {
+  let button = el('button', id, 'model-link');
+  button.type = 'button';
+  button.addEventListener('click', () => selectModel(id));
+  return button;
+}
+
+function emptyRow(body, columns, text) {
+  let row = el('tr'),
+    cell = td(row, text, 'empty');
+  cell.colSpan = columns;
+  body.append(row);
+}
+
+function renderTop10() {
+  $('top-scenes').replaceChildren();
+  for (let scene of D.scenes) {
+    let button = el('button', scene);
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(scene === topScene));
+    button.addEventListener('click', () => {
+      topScene = scene;
+      renderTop10();
+    });
+    $('top-scenes').append(button);
+  }
+  $('top10-note').textContent = '按' + modeLabels[mode] + '排序，每个架构家族取首位。';
+  let ids = D.scene_top10[mode][topScene] || [];
+  $('top10-body').replaceChildren();
+  ids.forEach((id, index) => {
+    let model = models.get(id),
+      row = el('tr');
+    td(row, index + 1);
+    td(row).append(modelButton(id));
+    familyCell(row, model);
+    td(row, fmt(model.likes), 'numeric');
+    td(row, fmt(model.downloads), 'numeric');
+    $('top10-body').append(row);
+  });
+  if (!ids.length) emptyRow($('top10-body'), 5, '该场景暂无可展示模型');
+}
+
+function filteredModels() {
+  let query = $('model-search').value.trim().toLowerCase(),
+    scene = $('scene-filter').value;
+  return D.rankings[mode].filter(id => {
+    let model = models.get(id);
+    return (!scene || model.primary_scene === scene) && (!query || [id, model.architecture_family, model
+      .variant
+    ].some(value => String(value || '').toLowerCase().includes(query)));
+  });
+}
+
+function renderModels() {
+  let ids = filteredModels(),
+    pages = Math.max(1, Math.ceil(ids.length / PAGE));
+  modelPage = Math.min(modelPage, pages - 1);
+  $('models-body').replaceChildren();
+  for (let id of ids.slice(modelPage * PAGE, (modelPage + 1) * PAGE)) {
+    let model = models.get(id),
+      row = el('tr');
+    td(row, fmt(model.default_rank));
+    let name = td(row);
+    name.append(modelButton(id));
+    if (model.variant) name.append(el('div', variantLabels[model.variant] || model.variant, 'muted'));
+    td(row, model.primary_scene);
+    td(row, fmt(model.likes), 'numeric');
+    td(row, fmt(model.downloads), 'numeric');
+    familyCell(row, model);
+    $('models-body').append(row);
+  }
+  if (!ids.length) emptyRow($('models-body'), 6, '没有匹配模型');
+  $('model-page-info').textContent = '匹配 ' + fmt(ids.length) + ' 个模型 · ' + (modelPage + 1) + ' / ' + pages +
+    ' 页 · ' + modeLabels[mode] + '顺序';
+  $('model-prev').disabled = modelPage === 0;
+  $('model-next').disabled = modelPage >= pages - 1;
+}
+
+function neighbors(direction) {
+  let source = direction === 'parents' ? (parents.get(selected) || []) : (children.get(selected) || []),
+    grouped = new Map();
+  for (let edge of source) {
+    let id = direction === 'parents' ? edge.parent_id : edge.child_id;
+    if (!grouped.has(id)) grouped.set(id, []);
+    grouped.get(id).push(edge);
+  }
+  return [...grouped.entries()].sort((a, b) => (models.get(a[0])?.default_rank ?? Infinity) - (models.get(b[
+    0])?.default_rank ?? Infinity) || a[0].localeCompare(b[0]));
+}
+
+function renderNeighbors(direction) {
+  let items = neighbors(direction),
+    body = $(direction + '-list');
+  body.replaceChildren();
+  $(direction + '-title').textContent = (direction === 'parents' ? '上游父模型' : '下游衍生模型') + '（' + items.length +
+    '）';
+  for (let [id, edges] of items.slice(0, limits[direction])) {
+    let item = el('li');
+    if (models.has(id)) item.append(modelButton(id));
+    else {
+      let link = safeLink('https://huggingface.co/' + id.split('/').map(encodeURIComponent).join('/'), id);
+      item.append(link || el('span', id), el('span', ' 清单外', 'muted'));
+    }
+    let foot = el('div', undefined, 'relation-foot');
+    foot.append(el('span', [...new Set(edges.map(edge => relationLabels[edge.relation] || edge.relation ||
+      '关系'))].join('、')));
+    let urls = new Set();
+    for (let edge of edges) {
+      let link = safeLink(edge.evidence_url, '来源证据');
+      if (link && !urls.has(link.href)) {
+        urls.add(link.href);
+        link.title = String(edge.source || '');
+        foot.append(link);
+      }
+    }
+    if (!urls.size) foot.append(el('span', '未提供来源链接'));
+    item.append(foot);
+    body.append(item);
+  }
+  if (!items.length) body.append(el('li', '暂无已确认关系', 'muted'));
+  let more = $(direction + '-more');
+  more.hidden = items.length <= limits[direction];
+  more.textContent = '显示更多（剩余 ' + Math.max(0, items.length - limits[direction]) + '）';
+}
+
+function selectModel(id) {
+  if (!models.has(id)) return;
+  selected = id;
+  limits = {
+    parents: 10,
+    children: 10
+  };
+  let model = models.get(id);
+  $('model-detail').hidden = false;
+  $('detail-title').textContent = id;
+  $('detail-badges').replaceChildren();
+  for (let label of [model.primary_scene, variantLabels[model.variant] || model.variant].filter(Boolean)) $(
+    'detail-badges').append(el('span', label, 'badge'));
+  $('detail-metadata').replaceChildren();
+  let rows = [
+    ['架构家族', family(model)],
+    ['根祖先', (model.root_parent_ids || []).join('、') || '未确认'],
+    ['原榜单名次', fmt(model.default_rank)],
+    ['点赞 / 近30天下载', fmt(model.likes) + ' / ' + fmt(model.downloads)],
+    ['热度观测时间', dateLabel(model.observed_at) + '（北京时间）']
+  ];
+  for (let [label, value] of rows) $('detail-metadata').append(el('dt', label), el('dd', value));
+  renderNeighbors('parents');
+  renderNeighbors('children');
+  $('model-detail').scrollIntoView({
+    block: 'start'
+  });
+  $('detail-title').focus({
+    preventScroll: true
+  });
+}
+
+function renderOperators() {
+  $('operators-body').replaceChildren();
+  for (let operator of D.operators) {
+    let row = el('tr');
+    td(row, operator.operator);
+    td(row, typeof operator.model_frequency_pct === 'number' ? fmt(operator.model_frequency_pct) + '%' :
+      '未提供', 'numeric');
+    td(row, fmt(operator.confirmed_source_occurrences), 'numeric');
+    $('operators-body').append(row);
+  }
+  if (!D.operators.length) emptyRow($('operators-body'), 3, '暂无算子汇总');
+}
+
+function switchTab(name) {
+  $('catalog-meta').hidden = name === 'operators';
+  for (let tab of ['models', 'operators']) {
+    let active = tab === name;
+    $('tab-' + tab).setAttribute('aria-selected', String(active));
+    $('tab-' + tab).tabIndex = active ? 0 : -1;
+    $(tab + '-panel').hidden = !active;
+  }
+}
+for (let name of ['models', 'operators']) {
+  $('tab-' + name).addEventListener('click', () => switchTab(name));
+  $('tab-' + name).addEventListener('keydown', event => {
+    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    event.preventDefault();
+    let target = event.key === 'Home' ? 'models' : event.key === 'End' ? 'operators' : name === 'models' ?
+      'operators' : 'models';
+    switchTab(target);
+    $('tab-' + target).focus();
+  });
+}
+$('model-sort').addEventListener('change', () => {
+  mode = $('model-sort').value;
+  modelPage = 0;
+  renderTop10();
+  renderModels();
+});
+$('model-search').addEventListener('input', () => {
+  modelPage = 0;
+  renderModels();
+});
+$('scene-filter').addEventListener('change', () => {
+  modelPage = 0;
+  renderModels();
+});
+$('model-prev').addEventListener('click', () => {
+  modelPage--;
+  renderModels();
+});
+$('model-next').addEventListener('click', () => {
+  modelPage++;
+  renderModels();
+});
+$('close-detail').addEventListener('click', () => {
+  $('model-detail').hidden = true;
+});
+for (let direction of ['parents', 'children']) $(direction + '-more').addEventListener('click', () => {
+  limits[direction] += 10;
+  renderNeighbors(direction);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') $('model-detail').hidden = true;
+});
+$('report-title').textContent = D.title;
+document.title = D.title;
+$('catalog-meta').textContent = fmt(D.models.length) + ' 个模型 · ' + D.scenes.length + ' 个场景' + (D
+  .generated_at ? ' · 报告生成于 ' + dateLabel(D.generated_at) + '（北京时间）' : '');
+$('model-total').textContent = '全量 ' + fmt(D.models.length) + ' 个模型';
+for (let scene of D.scenes) {
+  let option = el('option', scene);
+  option.value = scene;
+  $('scene-filter').append(option);
+}
+renderTop10();
+renderModels();
+renderOperators();
+</script>
+</body>
+</html>

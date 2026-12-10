@@ -1,0 +1,313 @@
+[
+  {
+    "id": "FlashLabs/Chroma-4B",
+    "sha": "cf4d2f87e7b14604b4942af134e7a826e5f4fb48",
+    "decision": "exclude_nonvisual",
+    "status": "定版模型卡复核：非视觉",
+    "reason": "模型卡列明处理听觉输入，生成文本及合成语音，提供实时口语对话。"
+  },
+  {
+    "id": "stepfun-ai/Step-Audio-2-mini",
+    "sha": "e36fdd5d71e0ea22f09dd94bbab9bfc544ca1e36",
+    "decision": "exclude_nonvisual",
+    "status": "定版模型卡复核：非视觉",
+    "reason": "模型卡将任务限定于音频理解、语音对话和文本／声学检索，配置为音频语义编码和语音生成。"
+  },
+  {
+    "id": "LiquidAI/LFM3-Audio-2B",
+    "sha": "58b8831d765fdb2e68e67595b0ff638616c7f8ce",
+    "decision": "exclude_nonvisual",
+    "status": "定版模型卡复核：非视觉",
+    "reason": "模型卡明确输入是文本或音频，输出是文本、语音或两者。"
+  },
+  {
+    "id": "LiquidAI/LFM3-Audio-2B-GGUF",
+    "sha": "39670cb5c42e9c4bfe046519ba7ffbe47f9552ad",
+    "decision": "exclude_nonvisual",
+    "status": "定版模型卡复核：非视觉",
+    "reason": "模型卡说明这是 LFM3-Audio-2B 的 GGUF 版本，加载音频投影器进行语音识别和合成。"
+  },
+  {
+    "id": "Qwen/Qwen3-Omni-30B-A3B-Captioner",
+    "sha": "a2bd106cbf527db5676e79662674da22b0545ec0",
+    "decision": "exclude_nonvisual",
+    "status": "定版模型卡复核：非视觉",
+    "reason": "该专用微调仓的模型卡将任务定义为给音频输入生成详细描述。"
+  },
+  {
+    "id": "FunAudioLLM/Fun-Audio-Chat-8B",
+    "sha": "7bf72dc7c705493f817178a0859efff91e9cf73c",
+    "decision": "exclude_nonvisual",
+    "status": "定版模型卡复核：非视觉",
+    "reason": "模型卡说明用途是低延迟语音交互，列举口语问答、音频理解和语音指令跟随任务。"
+  },
+  {
+    "id": "XiaomiMiMo/MiMo-Audio-7B-Instruct",
+    "sha": "8a2c84e1762cefb0962abd2a685e6aa62940aec1",
+    "decision": "exclude_nonvisual",
+    "status": "定版模型卡复核：非视觉",
+    "reason": "该仓库说明使用音频分词器、语音编码器和解码器处理语音与文本，提供音频理解指令模型。"
+  },
+  {
+    "id": "XiaomiMiMo/MiMo-Audio-7B-Base",
+    "sha": "c3d2dab747004d9f969b7c6414cc3669de05148c",
+    "decision": "exclude_nonvisual",
+    "status": "定版模型卡复核：非视觉",
+    "reason": "该仓库说明基座通过音频分词器和语音编码器／解码器进行音频建模。"
+  },
+  {
+    "id": "KRAFTON/A.X-K2-Raon-Speech-21B-A3B",
+    "sha": "bf9c08d4fd96067b58bf4db07016dfc74fe2db4f",
+    "decision": "exclude_nonvisual",
+    "status": "定版模型卡复核：非视觉",
+    "reason": "模型卡将其定义为韩英双语语音语言模型，目标是口语理解、问答与语音生成。"
+  },
+  {
+    "id": "KRAFTON/Raon-Speech-9B",
+    "sha": "cd84c5bf53f6a7f8747f653dbbe7fc5e3c3471a4",
+    "decision": "exclude_nonvisual",
+    "status": "定版模型卡复核：非视觉",
+    "reason": "模型卡将其定义为 9B 韩英语音语言模型，执行语音理解、问答和生成。"
+  },
+  {
+    "id": "inclusionAI/Ming-UniAudio-16B-A3B",
+    "sha": "ca2b6e788b6d3f099cd6cef4d79654226b1b35af",
+    "decision": "exclude_nonvisual",
+    "status": "定版模型卡复核：非视觉",
+    "reason": "模型卡描述该音频仓库以连续语音分词器统一语音理解、生成与编辑。"
+  },
+  {
+    "id": "google/gemma-4-31B-it-assistant",
+    "sha": "627c5ec1458b9086b841a91e0512fd31fd2fbbf1",
+    "decision": "needs_review",
+    "status": "视觉系统的辅助组件，验收边界待定",
+    "reason": "模型卡说明该仓库为 Gemma 4 的多 token 预测草稿器，设计用于配合目标模型做推测解码；需确定组件是否单列验收。"
+  },
+  {
+    "id": "google/gemma-4-26B-A4B-it-assistant",
+    "sha": "6e5aaaf4c42b98394530b8fda2e95cadd65c151c",
+    "decision": "needs_review",
+    "status": "视觉系统的辅助组件，验收边界待定",
+    "reason": "模型卡说明该仓库为 Gemma 4 的多 token 预测草稿器，设计用于配合目标模型做推测解码；需确定组件是否单列验收。"
+  },
+  {
+    "id": "google/gemma-4-12B-it-assistant",
+    "sha": "3b0b0a4a3b31b5556516329227fb55f275c23c9f",
+    "decision": "needs_review",
+    "status": "视觉系统的辅助组件，验收边界待定",
+    "reason": "模型卡说明该仓库为 Gemma 4 的多 token 预测草稿器，设计用于配合目标模型做推测解码；需确定组件是否单列验收。"
+  },
+  {
+    "id": "google/gemma-4-E4B-it-assistant",
+    "sha": "8d0031ea8c2109e2b1e86bb9368a4539b537f80a",
+    "decision": "needs_review",
+    "status": "视觉系统的辅助组件，验收边界待定",
+    "reason": "模型卡说明该仓库为 Gemma 4 的多 token 预测草稿器，设计用于配合目标模型做推测解码；需确定组件是否单列验收。"
+  },
+  {
+    "id": "google/gemma-4-E2B-it-assistant",
+    "sha": "2d874ef7d29f9a30599a1e4b3c1cbc9595f005df",
+    "decision": "needs_review",
+    "status": "视觉系统的辅助组件，验收边界待定",
+    "reason": "模型卡说明该仓库为 Gemma 4 的多 token 预测草稿器，设计用于配合目标模型做推测解码；需确定组件是否单列验收。"
+  },
+  {
+    "id": "google/gemma-4-12B-it-qat-q4_0-unquantized-assistant",
+    "sha": "18934064dd4c5c6cc3621f6381e7d377fc8cb7bd",
+    "decision": "needs_review",
+    "status": "视觉系统的辅助组件，验收边界待定",
+    "reason": "模型卡说明该仓库为 Gemma 4 的多 token 预测草稿器，设计用于配合目标模型做推测解码；需确定组件是否单列验收。"
+  },
+  {
+    "id": "HKUSTAudio/Audio-Omni",
+    "sha": "c3d634905dc3f9b91a8a5b074e05dcae1b69b584",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：有视觉能力",
+    "reason": "模型卡列有视频字幕与问答，并支持从视频生成音频。"
+  },
+  {
+    "id": "inclusionAI/Realtime-Venus",
+    "sha": "a1d95d3ac61416c8db34736b152241396850a6ed",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：有视觉能力",
+    "reason": "模型卡明确支持主动视听交互。"
+  },
+  {
+    "id": "ai-sage/GigaChat3.5-Omni-432B-A28B",
+    "sha": "1baee77b66864fe8eab909708ad217aba491c338",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：有视觉能力",
+    "reason": "模型卡明确接受图像、音频、文本和带音轨的视频。"
+  },
+  {
+    "id": "ginigen-ai/Edge-4B-TELL",
+    "sha": "75e96ec5d572f8c2ad7600b88ebcfed0fc8aed4b",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：有视觉能力",
+    "reason": "模型卡说明多模态应用通过投影器处理视觉和语音输入。"
+  },
+  {
+    "id": "HiDream-ai/HiDream-E1-Full",
+    "sha": "59755657a2c389bfd7dc34853b8a6c48382a07e6",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "模型卡将 E1 定义为基于 HiDream-I1 的指令图像编辑模型。",
+    "project_scene": "图像生成",
+    "scene_reason": "模型卡将 E1 定义为基于 HiDream-I1 的指令图像编辑模型。"
+  },
+  {
+    "id": "HiDream-ai/HiDream-E1-1",
+    "sha": "a7cc57091a5716187d58919238cdcf41402dbc31",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "模型卡将 E1.1 定义为基于 HiDream-I1 的升级版图像编辑模型。",
+    "project_scene": "图像生成",
+    "scene_reason": "模型卡将 E1.1 定义为基于 HiDream-I1 的升级版图像编辑模型。"
+  },
+  {
+    "id": "Lyricccco/Qwen-Image-2.1-TailSteer",
+    "sha": "55dd50587a0cfce817a9f15a93bb2cd0ee6d8f90",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "模型卡说明该权重面向多轮图像编辑，支持图像生成及单轮编辑。",
+    "project_scene": "图像生成",
+    "scene_reason": "模型卡说明该权重面向多轮图像编辑，支持图像生成及单轮编辑。"
+  },
+  {
+    "id": "sensenova/SenseNova-U1-8B-MoT-Infographic-V3",
+    "sha": "5489f9325e31a29793f8bac01400fb7f79b53b9e",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "专版说明其目标是信息图生成与编辑，支持对文本、布局和风格的局部调整。",
+    "project_scene": "图像生成",
+    "scene_reason": "专版说明其目标是信息图生成与编辑，支持对文本、布局和风格的局部调整。"
+  },
+  {
+    "id": "sensenova/SenseNova-U1-8B-MoT-Infographic-V2",
+    "sha": "c10505236bc9d655cfabbe62e3457a5ccf40b7d9",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "专版说明其目标是信息图生成，V2 改进小字渲染和复杂布局。",
+    "project_scene": "图像生成",
+    "scene_reason": "专版说明其目标是信息图生成，V2 改进小字渲染和复杂布局。"
+  },
+  {
+    "id": "sensenova/SenseNova-U1-8B-MoT-Infographic",
+    "sha": "31a83a0dd3f5ec352688b5df62add01ca4584695",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "专版发布说明将此检查点定位于生成信息图。",
+    "project_scene": "图像生成",
+    "scene_reason": "专版发布说明将此检查点定位于生成信息图。"
+  },
+  {
+    "id": "lehduong/OneDiffusion",
+    "sha": "b5560a4b9e1a6e817adbe35cb9fb96a5dd22f87f",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "模型卡列举文生图、多视图图像生成、条件生成和图像编辑等输出任务。",
+    "project_scene": "图像生成",
+    "scene_reason": "模型卡列举文生图、多视图图像生成、条件生成和图像编辑等输出任务。"
+  },
+  {
+    "id": "OpenMOSS-Team/MOVA-720p",
+    "sha": "8462bea9a317a3591279faeedfd3ca01b055cb59",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "模型卡说明同步生成视频和音频，720p 是一组音视频生成权重。",
+    "project_scene": "视频生成",
+    "scene_reason": "模型卡说明同步生成视频和音频，720p 是一组音视频生成权重。"
+  },
+  {
+    "id": "Lightricks/LTX-2.3-22b-IC-LoRA-DubIt",
+    "sha": "dcee285d6c253d4f2d3e45cd1da189bb5c1bf595",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "模型卡说明基于 LTX-2.3 的视听控制 LoRA，用于视频配音口型重绘。",
+    "project_scene": "视频生成",
+    "scene_reason": "模型卡说明基于 LTX-2.3 的视听控制 LoRA，用于视频配音口型重绘。"
+  },
+  {
+    "id": "AviadDahan/LTX-2.3-ID-LoRA-CelebVHQ-3K",
+    "sha": "157ba32d119709f0b769d9dab068cd540a286139",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "模型卡说明这是基于 LTX-2.3 的人物身份保持音视频联合生成 LoRA。",
+    "project_scene": "视频生成",
+    "scene_reason": "模型卡说明这是基于 LTX-2.3 的人物身份保持音视频联合生成 LoRA。"
+  },
+  {
+    "id": "AviadDahan/LTX-2.3-ID-LoRA-TalkVid-3K",
+    "sha": "6eabedadefbcfa6c95092d50006629d9413102fd",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "模型卡说明这是用 TalkVid 训练的身份保持音视频联合生成 LoRA。",
+    "project_scene": "视频生成",
+    "scene_reason": "模型卡说明这是用 TalkVid 训练的身份保持音视频联合生成 LoRA。"
+  },
+  {
+    "id": "tencent/WeVisCut",
+    "sha": "b19fecbf1f9dcc87d7e63e09069364208d5fc53d",
+    "decision": "needs_review",
+    "status": "视频编辑工具代理，验收边界待定",
+    "reason": "模型卡说明权重须借助外部检索、配音和渲染工具生成视频；需确定工具代理是否单列验收。"
+  },
+  {
+    "id": "stabilityai/stable-video-diffusion-img2vid-xt",
+    "sha": "9e43909513c6714f1bc78bcb44d96e733cd242aa",
+    "reviewed_parent": "stabilityai/stable-video-diffusion-img2vid",
+    "reviewed_relation": "微调",
+    "parent_reason": "模型卡明确写明从 14 帧版 SVD 微调得到 25 帧模型，并给出父仓链接。"
+  },
+  {
+    "id": "stabilityai/sdxl-turbo",
+    "sha": "71153311d3dbb46851df1931d3ca6e939de83304",
+    "reviewed_parent": "stabilityai/stable-diffusion-xl-base-1.0",
+    "reviewed_relation": "微调",
+    "parent_reason": "模型卡 Finetuned from model 字段链接 SDXL 1.0 Base。"
+  },
+  {
+    "id": "ByteDance/SDXL-Lightning",
+    "sha": "c9a24f48e1c025556787b0c58dd67a091ece2e44",
+    "reviewed_parent": "stabilityai/stable-diffusion-xl-base-1.0",
+    "reviewed_relation": "蒸馏",
+    "parent_reason": "模型卡说明由 SDXL 1.0 Base 蒸馏获得多个推理步数版本，并给出父仓链接。"
+  },
+  {
+    "id": "Comfy-Org/SenseNova-U1",
+    "sha": "1945bcc8fbd56b9ed09aee3e207ea269ad64858d",
+    "decision": "visual_signal",
+    "status": "定版模型卡复核：视觉生成",
+    "reason": "模型卡列出两套 ComfyUI 工作流，分别用于图像编辑和文生图。",
+    "project_scene": "图像生成",
+    "scene_reason": "此打包仓的两个官方工作流均以图像为输出。"
+  },
+  {
+    "id": "meta-models/Muse-Glimmer-30B-assistant",
+    "sha": "c676cce91658f9568aaf264a416211e2782735b7",
+    "decision": "needs_review",
+    "status": "视觉系统的辅助组件，验收边界待定",
+    "reason": "模型卡说明该仓库为配合 Muse Glimmer 进行推测解码的草稿模型。"
+  },
+  {
+    "id": "Jackrong/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled",
+    "sha": "ad356102ce8ea7122a18e6402f9b2e37446fc9d7",
+    "decision": "needs_review",
+    "status": "模型卡与权重索引的视觉证据不一致",
+    "reason": "模型卡流程图把最终权重标为 text-only，定版 model.safetensors.index.json 仍列有 model.visual 编码层。需要实际图像输入验证。"
+  },
+  {
+    "id": "Jackrong/Qwen3.5-27B-Claude-4.6-Opus-Reasoning-Distilled-GGUF",
+    "sha": "1d55f2c176098b40d36222078d84d5cd77bad13f",
+    "decision": "needs_review",
+    "status": "模型卡与视觉组件证据不一致",
+    "reason": "模型卡流程图把最终权重标为 text-only，但仓库含 mmproj-F32.gguf 投影器，需以实际图像输入复核。"
+  },
+  {
+    "id": "google/gemma-4-31B-it-qat-q4_0-unquantized-assistant",
+    "sha": "96d4c8ca3cb38c107a8478587878124895d1e844",
+    "decision": "needs_review",
+    "status": "视觉系统的辅助组件，验收边界待定",
+    "reason": "模型卡说明其用于配合目标模型做推测解码，定版配置为 Gemma4AssistantForCausalLM。"
+  }
+]
